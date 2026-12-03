@@ -2306,6 +2306,7 @@ async fn secure_tcp_impl(conn: &mut Stream, key: &str, log_on_success: bool) -> 
     if use_ws() {
         return Ok(());
     }
+    return Ok(());
     key_exchange(conn, key, log_on_success).await.map(|_| ())
 }
 
