@@ -2317,6 +2317,7 @@ async fn key_exchange(conn: &mut Stream, key: &str, log_on_success: bool) -> Res
     let rs_pk = get_rs_pk(key);
     let Some(rs_pk) = rs_pk else {
         bail!("Handshake failed: invalid public key from rendezvous server");
+        return Ok(false);
     };
     match timeout(READ_TIMEOUT, conn.next()).await? {
         Some(Ok(bytes)) => {
