@@ -471,14 +471,14 @@ jobs:
         with:
           name: rustdesk-unsigned-windows-${{ matrix.job.arch }}
           path: rustdesk
-
-      - name: Sign rustdesk files
-        if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
-        shell: bash
-        run: |
-          pip3 install --only-binary=:all: --require-hashes -r .github/requirements/sign-files.txt
-          BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./rustdesk/
-
+##此段註解掉
+      #- name: Sign rustdesk files
+      #  if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
+      #  shell: bash
+      #  run: |
+      #    pip3 install --only-binary=:all: --require-hashes -r .github/requirements/sign-files.txt
+      #    BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./rustdesk/
+##到此處
       - name: Verify Windows Flutter version
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA == 'true'
         shell: powershell
